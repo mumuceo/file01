@@ -1,0 +1,132 @@
+[
+  {
+    "bookSourceName": "墨阁阅读",
+    "bookSourceUrl": "https://web.plent.top/reader-source/main/public",
+    "bookSourceGroup": "墨阁",
+    "bookSourceType": 0,
+    "lastUpdateTime": 1795968000000,
+    "customOrder": 1,
+    "respondTime": 180000,
+    "enabled": true,
+    "enabledExplore": true,
+    "bookSourceComment": "墨阁阅读公共书源 · 规则版本 20261129-2。普通用户连载新章延迟 7 天，新完结书最后 20 章保留 14 天会员优先期，老完结书全本可读。更新方式：阅读 App 书源管理 → 网络导入同一地址，或从网页「书源」下载后本地更新；源 URL 保持不变，个人 Key 不变。本章说与段评仅在网页阅读器提供，阅读 App 正文保持纯正文。登录后可绑定个人会员权益。",
+    "header": "{\"Accept\":\"application/json\",\"X-Moge-Visitor\":\"a0c6b19457879f30e679a985e515120d\"}",
+    "searchUrl": "https://web.plent.top/reader/search?key={{key}}&page={{page}}",
+    "exploreUrl": "完结好书::https://web.plent.top/reader/explore?group=finished&page={{page}}\n热门连载::https://web.plent.top/reader/explore?group=hot&page={{page}}\n最近更新::https://web.plent.top/reader/explore?group=latest&page={{page}}\n长篇书单::https://web.plent.top/reader/explore?group=long&page={{page}}",
+    "ruleSearch": {
+      "bookList": "$.results",
+      "name": "$.title",
+      "author": "$.author",
+      "kind": "$.category",
+      "intro": "$.shortIntro",
+      "coverUrl": "$.cover",
+      "bookUrl": "$.bookUrl",
+      "wordCount": "$.wordCountText",
+      "lastChapter": "$.latestTitle",
+      "status": "$.status",
+      "updateTime": "$.updatedAt"
+    },
+    "ruleExplore": {
+      "bookList": "$.results",
+      "name": "$.title",
+      "author": "$.author",
+      "kind": "$.category",
+      "intro": "$.shortIntro",
+      "coverUrl": "$.cover",
+      "bookUrl": "$.bookUrl",
+      "wordCount": "$.wordCountText",
+      "lastChapter": "$.latestTitle",
+      "status": "$.status",
+      "updateTime": "$.updatedAt"
+    },
+    "ruleBookInfo": {
+      "name": "$.title",
+      "author": "$.author",
+      "kind": "$.category",
+      "intro": "$.intro",
+      "coverUrl": "$.cover",
+      "tocUrl": "$.tocUrl",
+      "wordCount": "$.wordCountText",
+      "lastChapter": "$.latestTitle",
+      "latestChapter": "$.latestTitle",
+      "status": "$.status",
+      "updateTime": "$.updatedAt"
+    },
+    "ruleToc": {
+      "chapterList": "$.chapters",
+      "chapterName": "$.title",
+      "chapterUrl": "$.url",
+      "isVip": "$.vip",
+      "isVolume": "$.isVolume",
+      "updateTime": "$.updatedAt"
+    },
+    "ruleContent": {
+      "content": "$.text"
+    }
+  },
+  {
+    "bookSourceName": "墨阁备用线路",
+    "bookSourceUrl": "https://web.plent.top/reader-source/backup/public",
+    "bookSourceGroup": "墨阁",
+    "bookSourceType": 0,
+    "lastUpdateTime": 1795968000000,
+    "customOrder": 2,
+    "respondTime": 180000,
+    "enabled": true,
+    "enabledExplore": true,
+    "bookSourceComment": "墨阁阅读公共书源 · 规则版本 20261129-2。普通用户连载新章延迟 7 天，新完结书最后 20 章保留 14 天会员优先期，老完结书全本可读。更新方式：阅读 App 书源管理 → 网络导入同一地址，或从网页「书源」下载后本地更新；源 URL 保持不变，个人 Key 不变。本章说与段评仅在网页阅读器提供，阅读 App 正文保持纯正文。登录后可绑定个人会员权益。",
+    "header": "{\"Accept\":\"application/json\",\"X-Moge-Visitor\":\"a0c6b19457879f30e679a985e515120d\"}",
+    "searchUrl": "https://web.plent.top/reader/search?key={{key}}&page={{page}}",
+    "exploreUrl": "完结好书::https://web.plent.top/reader/explore?group=finished&page={{page}}\n热门连载::https://web.plent.top/reader/explore?group=hot&page={{page}}\n最近更新::https://web.plent.top/reader/explore?group=latest&page={{page}}\n长篇书单::https://web.plent.top/reader/explore?group=long&page={{page}}",
+    "ruleSearch": {
+      "bookList": "$.results",
+      "name": "$.title",
+      "author": "$.author",
+      "kind": "$.category",
+      "intro": "$.shortIntro",
+      "coverUrl": "$.cover",
+      "bookUrl": "$.bookUrl",
+      "wordCount": "$.wordCountText",
+      "lastChapter": "$.latestTitle",
+      "status": "$.status",
+      "updateTime": "$.updatedAt"
+    },
+    "ruleExplore": {
+      "bookList": "$.results",
+      "name": "$.title",
+      "author": "$.author",
+      "kind": "$.category",
+      "intro": "$.shortIntro",
+      "coverUrl": "$.cover",
+      "bookUrl": "$.bookUrl",
+      "wordCount": "$.wordCountText",
+      "lastChapter": "$.latestTitle",
+      "status": "$.status",
+      "updateTime": "$.updatedAt"
+    },
+    "ruleBookInfo": {
+      "name": "$.title",
+      "author": "$.author",
+      "kind": "$.category",
+      "intro": "$.intro",
+      "coverUrl": "$.cover",
+      "tocUrl": "$.tocUrl",
+      "wordCount": "$.wordCountText",
+      "lastChapter": "$.latestTitle",
+      "latestChapter": "$.latestTitle",
+      "status": "$.status",
+      "updateTime": "$.updatedAt"
+    },
+    "ruleToc": {
+      "chapterList": "$.chapters",
+      "chapterName": "$.title",
+      "chapterUrl": "$.url",
+      "isVip": "$.vip",
+      "isVolume": "$.isVolume",
+      "updateTime": "$.updatedAt"
+    },
+    "ruleContent": {
+      "content": "$.text"
+    }
+  }
+]
