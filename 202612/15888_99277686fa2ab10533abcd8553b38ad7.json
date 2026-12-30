@@ -1,0 +1,96 @@
+[
+  {
+    "bookSourceUrl": "http://tv.81.cn",
+    "bookSourceName": "八一视频",
+    "bookSourceGroup": "视频",
+    "bookSourceType": 4,
+    "bookUrlPattern": "http://tv\\.81\\.cn/[a-zA-Z0-9_]+/\\d+\\.html",
+    "customOrder": 4,
+    "enabled": false,
+    "enabledCookieJar": false,
+    "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36\",\"Accept\":\"text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8\",\"Accept-Language\":\"zh-CN,zh;q=0.9,en;q=0.8\",\"Referer\":\"http://tv.81.cn/\"}",
+    "lastUpdateTime": 1796933877410,
+    "exploreUrl": "[{\"title\":\"八一竖品\",\"url\":\"http://tv.81.cn/bysp/index.html\"},{\"title\":\"要闻播报\",\"url\":\"http://tv.81.cn/bydssy/ywbb/index.html\"},{\"title\":\"嘉宾面对面\",\"url\":\"http://tv.81.cn/jbmdm/index.html\"},{\"title\":\"军报每天读\",\"url\":\"http://tv.81.cn/jbmtd_211970/index.html\"},{\"title\":\"八一电台\",\"url\":\"http://tv.81.cn/bydt/index.html\"}]",
+    "ruleExplore": {
+      "bookList": "#main-news-list li.content-box, #main-news-list div.img-article",
+      "name": "i.video-tit@text||a.title@text",
+      "author": "<js>'中国军网八一视频'</js>",
+      "intro": "<js>var d = (java.getString('div.video-des span@text') || '').trim(); d ? ('时长 ' + d) : '音频/视频作品';</js>",
+      "bookUrl": "a.video-pos@href||a.title@href",
+      "coverUrl": "img.image@src"
+    },
+    "searchUrl": "https://mil-search.81.cn/api-surface/es/docSearchEasy?pageNumber={{page}}&pageSize=10&returnFields=&indexNames=manuscript&highlightType=2&title={{key}}&searchType=2&channelId=716",
+    "ruleSearch": {
+      "bookList": "$.data.resultList[*]",
+      "name": "$.title##<[^>]+>##",
+      "author": "$.author",
+      "intro": "$.desc##<[^>]+>##",
+      "kind": "$.manuscriptData.classify_name",
+      "bookUrl": "$.manuscriptData.url"
+    },
+    "ruleBookInfo": {
+      "name": "div.sm-title@text||div.title@text||h1@text||title@text",
+      "author": "<js>var h = result || ''; var m = h.match(/作者：([^<]+)</) || h.match(/<dt>作者<\\/dt>[\\s\\S]*?<dd>([^<]+)<\\/dd>/); m ? m[1].replace(/\\s+/g, ' ').trim() : '中国军网八一视频';</js>",
+      "kind": "<js>var h = result || ''; var m = h.match(/来源：([^<]+)</); m ? m[1].trim() : '中国军网八一视频';</js>",
+      "intro": "<js>var h = result || ''; var out = ''; var m = h.match(/来源：[\\s\\S]*?发布：[^<]*/); var a = h.match(/<div class=\"author-info\"[^>]*>([\\s\\S]*?)<\\/div>/); if (m) { out = m[0].replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim(); } else if (a) { out = a[1].replace(/<\\/dt>/g, '：').replace(/<\\/dd>/g, '\\n').replace(/<[^>]+>/g, '').replace(/[ \\t]*\\n[ \\t]*/g, '\\n').replace(/\\n{2,}/g, '\\n').trim(); } out;</js>",
+      "coverUrl": "video@poster||div.cover-image img@src||img.audio-box-image@src||img.image@src",
+      "tocUrl": ""
+    },
+    "ruleToc": {
+      "chapterList": "#cmplayer, #new_cmplayer, #player, audio",
+      "chapterName": "<js>'正片'</js>",
+      "chapterUrl": "<js>baseUrl</js>",
+      "nextTocUrl": ""
+    },
+    "ruleContent": {
+      "content": "<js>\nvar h = String(result || '');\nfunction pick(re){ var m = h.match(re); return m ? m[1] : ''; }\nfunction clean(u){\n  var s = String(u || '');\n  s = s.replace(/&amp;/g, '&').replace(/&#38;/g, '&').replace(/&quot;/g, '\"').trim();\n  if (!s) return '';\n  if (s.indexOf('//') === 0) s = 'http:' + s;\n  if (s.charAt(0) === '/') s = 'http://tv.81.cn' + s;\n  return s;\n}\nvar media = pick(/id=\"cmplayer\"[^>]*data-media=\"([^\"]+)\"/)\n  || pick(/id=\"new_cmplayer\"[^>]*data-media=\"([^\"]+)\"/)\n  || pick(/data-media=\"([^\"]+)\"/)\n  || pick(/<audio[^>]*src=\"([^\"]+)\"/)\n  || pick(/<video[^>]*src=\"([^\"]+)\"/)\n  || pick(/<source[^>]*src=\"([^\"]+)\"/)\n  || pick(/data-name=\"record_url\"[\\s\\S]{0,200}?data-value=\"([^\"]+)\"/)\n  || pick(/data-name=\"hls_url\"[\\s\\S]{0,200}?data-value=\"([^\"]+)\"/);\nmedia = clean(media);\nif (!media) {\n  media = clean(pick(/((?:https?:)?\\/\\/[^\"'\\s<>]+\\.m3u8[^\"'\\s<>]*)/) || pick(/((?:https?:)?\\/\\/[^\"'\\s<>]+\\.mp4[^\"'\\s<>]*)/));\n}\nmedia;\n</js>",
+      "nextContentUrl": ""
+    },
+    "importBatch": "8389.json"
+  },
+  {
+    "bookSourceUrl": "https://zuidazy.co",
+    "bookSourceName": "最大资源网",
+    "bookSourceGroup": "视频",
+    "bookSourceType": 4,
+    "customOrder": 35,
+    "enabled": false,
+    "bookSourceComment": "// Error: Remote host terminated the handshake\n\nby狼崽儿 //2026.7.3\n手机端网址：http://zuidazy.org/\npc端网址：http://kuaichezy.com\n如果只想要播放地址不想要反复弹出播放器，可以自行删除正文规则的第一行“java.startBrowser(baseUrl, book.name + ' - ' + chapter.title);”。\n2026.10.20\n更新源URL。\nzuida 系采集源（zuidazy.co / zuidazy.me / zuida.xyz 可互换。\n注意：播放线路为 vN.zuidazym3u8.com 轮换，个别 vN 子域不通属资源站自身问题，换集或换时段可解。",
+    "lastUpdateTime": 1798458150817,
+    "respondTime": 191128,
+    "exploreUrl": "[\n    { \"title\": \"动作片\", \"url\": \"/api.php/provide/vod/?ac=list&t=6&pg={{page}}\" },\n    { \"title\": \"喜剧片\", \"url\": \"/api.php/provide/vod/?ac=list&t=7&pg={{page}}\" },\n    { \"title\": \"爱情片\", \"url\": \"/api.php/provide/vod/?ac=list&t=8&pg={{page}}\" },\n    { \"title\": \"科幻片\", \"url\": \"/api.php/provide/vod/?ac=list&t=9&pg={{page}}\" },\n    { \"title\": \"恐怖片\", \"url\": \"/api.php/provide/vod/?ac=list&t=10&pg={{page}}\" },\n    { \"title\": \"剧情片\", \"url\": \"/api.php/provide/vod/?ac=list&t=11&pg={{page}}\" },\n    { \"title\": \"战争片\", \"url\": \"/api.php/provide/vod/?ac=list&t=12&pg={{page}}\" },\n    { \"title\": \"纪录片\", \"url\": \"/api.php/provide/vod/?ac=list&t=20&pg={{page}}\" },\n    { \"title\": \"动画片\", \"url\": \"/api.php/provide/vod/?ac=list&t=39&pg={{page}}\" },\n    { \"title\": \"邵氏电影\", \"url\": \"/api.php/provide/vod/?ac=list&t=70&pg={{page}}\" },\n    { \"title\": \"Netflix电影\", \"url\": \"/api.php/provide/vod/?ac=list&t=71&pg={{page}}\" },\n    { \"title\": \"4K电影\", \"url\": \"/api.php/provide/vod/?ac=list&t=62&pg={{page}}\" },\n    { \"title\": \"国产剧\", \"url\": \"/api.php/provide/vod/?ac=list&t=13&pg={{page}}\" },\n    { \"title\": \"欧美剧\", \"url\": \"/api.php/provide/vod/?ac=list&t=14&pg={{page}}\" },\n    { \"title\": \"韩剧\", \"url\": \"/api.php/provide/vod/?ac=list&t=15&pg={{page}}\" },\n    { \"title\": \"日剧\", \"url\": \"/api.php/provide/vod/?ac=list&t=16&pg={{page}}\" },\n    { \"title\": \"港剧\", \"url\": \"/api.php/provide/vod/?ac=list&t=17&pg={{page}}\" },\n    { \"title\": \"台剧\", \"url\": \"/api.php/provide/vod/?ac=list&t=18&pg={{page}}\" },\n    { \"title\": \"泰剧\", \"url\": \"/api.php/provide/vod/?ac=list&t=19&pg={{page}}\" },\n    { \"title\": \"海外剧\", \"url\": \"/api.php/provide/vod/?ac=list&t=23&pg={{page}}\" },\n    { \"title\": \"Netflix自制剧\", \"url\": \"/api.php/provide/vod/?ac=list&t=72&pg={{page}}\" },\n    { \"title\": \"演唱会\", \"url\": \"/api.php/provide/vod/?ac=list&t=47&pg={{page}}\" },\n    { \"title\": \"大陆综艺\", \"url\": \"/api.php/provide/vod/?ac=list&t=25&pg={{page}}\" },\n    { \"title\": \"港台综艺\", \"url\": \"/api.php/provide/vod/?ac=list&t=27&pg={{page}}\" },\n    { \"title\": \"日韩综艺\", \"url\": \"/api.php/provide/vod/?ac=list&t=26&pg={{page}}\" },\n    { \"title\": \"欧美综艺\", \"url\": \"/api.php/provide/vod/?ac=list&t=28&pg={{page}}\" },\n    { \"title\": \"国产动漫\", \"url\": \"/api.php/provide/vod/?ac=list&t=29&pg={{page}}\" },\n    { \"title\": \"日韩动漫\", \"url\": \"/api.php/provide/vod/?ac=list&t=30&pg={{page}}\" },\n    { \"title\": \"欧美动漫\", \"url\": \"/api.php/provide/vod/?ac=list&t=31&pg={{page}}\" },\n    { \"title\": \"港台动漫\", \"url\": \"/api.php/provide/vod/?ac=list&t=44&pg={{page}}\" },\n    { \"title\": \"海外动漫\", \"url\": \"/api.php/provide/vod/?ac=list&t=45&pg={{page}}\" },\n    { \"title\": \"有声动漫\", \"url\": \"/api.php/provide/vod/?ac=list&t=63&pg={{page}}\" },\n    { \"title\": \"女频恋爱\", \"url\": \"/api.php/provide/vod/?ac=list&t=64&pg={{page}}\" },\n    { \"title\": \"反转爽剧\", \"url\": \"/api.php/provide/vod/?ac=list&t=65&pg={{page}}\" },\n    { \"title\": \"古装仙侠\", \"url\": \"/api.php/provide/vod/?ac=list&t=66&pg={{page}}\" },\n    { \"title\": \"年代穿越\", \"url\": \"/api.php/provide/vod/?ac=list&t=67&pg={{page}}\" },\n    { \"title\": \"脑洞悬疑\", \"url\": \"/api.php/provide/vod/?ac=list&t=68&pg={{page}}\" },\n    { \"title\": \"现代都市\", \"url\": \"/api.php/provide/vod/?ac=list&t=69&pg={{page}}\" },\n    { \"title\": \"擦边短剧\", \"url\": \"/api.php/provide/vod/?ac=list&t=73&pg={{page}}\" },\n    { \"title\": \"漫剧\", \"url\": \"/api.php/provide/vod/?ac=list&t=75&pg={{page}}\" },\n    { \"title\": \"韩国伦理🔞\", \"url\": \"/api.php/provide/vod/?ac=list&t=57&pg={{page}}\" },\n    { \"title\": \"港台三级🔞\", \"url\": \"/api.php/provide/vod/?ac=list&t=56&pg={{page}}\" },\n    { \"title\": \"西方伦理🔞\", \"url\": \"/api.php/provide/vod/?ac=list&t=58&pg={{page}}\" },\n    { \"title\": \"两性课堂🔞\", \"url\": \"/api.php/provide/vod/?ac=list&t=60&pg={{page}}\" },\n    { \"title\": \"写真热舞🔞\", \"url\": \"/api.php/provide/vod/?ac=list&t=61&pg={{page}}\" },\n    { \"title\": \"影视解说\", \"url\": \"/api.php/provide/vod/?ac=list&t=53&pg={{page}}\" },\n    { \"title\": \"足球\", \"url\": \"/api.php/provide/vod/?ac=list&t=50&pg={{page}}\" },\n    { \"title\": \"篮球\", \"url\": \"/api.php/provide/vod/?ac=list&t=49&pg={{page}}\" }\n  ]",
+    "ruleExplore": {
+      "bookList": "$.list",
+      "name": "$.vod_name",
+      "author": "$.vod_director",
+      "intro": "$.vod_remarks",
+      "kind": "$.type_name",
+      "bookUrl": "/api.php/provide/vod/?ac=detail&ids={{$.vod_id}}"
+    },
+    "searchUrl": "/api.php/provide/vod/?ac=list&wd={{key}}&pg={{page}}",
+    "ruleSearch": {
+      "checkKeyWord": "Acro Trip",
+      "bookList": "$.list",
+      "name": "$.vod_name",
+      "kind": "$.type_name",
+      "lastChapter": "$.vod_remarks",
+      "bookUrl": "/api.php/provide/vod/?ac=detail&ids={{$.vod_id}}"
+    },
+    "ruleBookInfo": {
+      "name": "$.list[0].vod_name",
+      "author": "$.list[0].vod_director",
+      "intro": "$.list[0].vod_content@js:result=result.replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').trim();",
+      "kind": " $.list[0].type_name",
+      "coverUrl": "$.list[0].vod_pic"
+    },
+    "ruleToc": {
+      "chapterList": "@js:\nvar data = JSON.parse(src);\nvar vod = data.list[0];\nvar playUrl = vod.vod_play_url || '';\nvar lines = playUrl.split('$$$');\nvar m3u8Line = lines.length > 1 ? lines[1] : lines[0];\nvar eps = m3u8Line.split('#');\nvar list = [];\nfor (var i = 0; i < eps.length; i++) {\n  var idx = eps[i].indexOf('$');\n  if (idx > 0) {\n    list.push({\n      text: eps[i].substring(0, idx),\n      href: eps[i].substring(idx + 1)\n    });\n  }\n}\nlist",
+      "chapterName": "text",
+      "chapterUrl": "href"
+    },
+    "ruleContent": {
+      "content": "@js:\njava.startBrowser(baseUrl, book.name + ' - ' + chapter.title);\nresult = baseUrl;"
+    },
+    "ruleReview": {}
+  }
+]
